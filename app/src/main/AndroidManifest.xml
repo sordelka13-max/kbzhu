@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <application android:allowBackup="false" android:icon="@drawable/ic_launcher" android:label="Калории" android:theme="@style/AppTheme">
+        <activity android:name=".MainActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".AddFoodActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".SleepActivity" android:exported="false" />
+        <activity android:name=".SettingsActivity" android:exported="false" />
+        <receiver android:name=".CalWidget" android:exported="true" android:label="Калории и сон">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.kbzhu.app.REFRESH" />
+                <action android:name="com.kbzhu.app.QUICK" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/cal_widget_info" />
+        </receiver>
+    </application>
+</manifest>
